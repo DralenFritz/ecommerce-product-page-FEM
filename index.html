@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png" />
+
+  <title>Frontend Mentor | E-commerce product page</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="display.js" defer></script>
+  <script src="amount.js" defer></script>
+</head>
+
+<body>
+  <div class="everything-container active">
+    <header>
+
+      <nav class="navbar fixed-top navbar-expand-sm py-3 shadow-sm bg-body-tertiary d-sm-none">
+
+        <div class="container-fluid navbar-container brand-logo-left-avatar-right d-flex align-items-center justify-content-between">
+
+          <div class="justify-content-start justify-content-sm-between align-items-center d-sm-none">
+            <button class="navbar-toggler border-0 p-0" type="button" data-bs-toggle="offcanvas"
+              data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+              <img src="./images/icon-menu.svg" alt="menu icon" />
+            </button>
+            <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar"
+              aria-labelledby="offcanvasNavbarLabel">
+              <div class="offcanvas-header">
+                <button type="button" class="m-0 border-0 menu-close" data-bs-dismiss="offcanvas" aria-label="Close">
+                  <img src="./images/icon-close.svg" alt="close icon" />
+                </button>
+              </div>
+
+              <div class="offcanvas-body">
+                <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                  <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="#">Collections</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#">Men</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#">Women</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#">About</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#">Contact</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <a class="navbar-brand d-sm-none mx-3" href="#">
+              <img src="./images/logo.svg" alt="sneakers' logo" class="mb-1" />
+            </a>
+          </div>
+
+          <div class="nav-right d-flex align-items-center">
+            <div class="cart-container-mobile d-flex position-relative">
+              <img src="./images/icon-cart.svg" alt="icon of a cart" id="cart-icon-mobile" />
+              <div class="position-absolute top-right-cart" id="amount-on-cart-mobile"></div>
+            </div>
+            <img src="./images/image-avatar.png" alt="person's avatar" height="32" width="32" class="ms-3" />
+          </div>
+        </div>
+
+        <div class="cart-details-mobile position-absolute px-2 " id="empty-cart-mobile">
+          <div class="card">
+            <div class="card-body p-0">
+              <p class="fw-bold p-3 mb-0">Cart</p>
+
+              <div class="cart-info-empty-mobile border-top d-flex align-items-center justify-content-center">
+                <p>Your cart is empty</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="cart-details-mobile position-absolute px-2" id="not-empty-cart-mobile">
+          <div class="card">
+            <div class="card-body p-0">
+              <p class="fw-bold p-3 mb-0">Cart</p>
+
+              <div class="cart-info border-top p-3">
+                <div class="d-flex product-image-desc-mobile align-items-center">
+                  <img src="./images/image-product-1-thumbnail.jpg" alt="product the user is buying" class="rounded-2 product-cart-mobile" width="50px">
+                  <div class="product-desc-mobile">
+                    Fall Limited Edition Sneakers <span class="product-price-mobile"></span> x <span class="amount-of-product-mobile"></span> = <span class="total-mobile fw-bold">$375.00</span>
+                  </div>
+                  <img src="./images/icon-delete.svg" alt="delete icon" class="delete-cart-mobile" id="delete-cart-mobile">
+                </div>
+                <button type="button" class="btn checkout-mobile">Checkout</button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </nav>
+
+      <nav class="navbar navbar-expand fixed-top d-none d-sm-flex border-bottom pt-4 pb-0 desktop-navbar">
+
+        <div class="container-fluid">
+          <a class="navbar-brand d-sm-flex me-4" href="#">
+            <img src="./images/logo.svg" alt="sneakers' logo" class="mb-1 pb-4" />
+          </a>
+
+          <ul class="navbar-nav flex-grow-1 pe-3">
+            <li class="nav-item pb-4">
+              <a class="nav-link px-0" aria-current="page" href="#">Collections</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-0" href="#">Men</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-0" href="#">Women</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-0" href="#">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-0" href="#">Contact</a>
+            </li>
+          </ul>
+
+          <div class="nav-right d-sm-flex align-items-center pb-4">
+            <div class="cart-container-desktop d-flex position-relative">
+              <img src="./images/icon-cart.svg" alt="icon of a cart" id="cart-icon-desktop" />
+              <div class="position-absolute top-right-cart" id="amount-on-cart-desktop"></div>
+            </div>
+            <img src="./images/image-avatar.png" alt="person's avatar" height="40" width="40" class="ms-3 user-image-desktop" />
+          </div>
+        </div>
+
+        <div class="cart-details-desktop position-absolute px-2" id="empty-cart-desktop">
+          <div class="card">
+            <div class="card-body p-0">
+              <p class="fw-bold p-3 mb-0">Cart</p>
+              <div class="cart-info-empty-desktop border-top d-flex align-items-center justify-content-center">
+                <p>Your cart is empty</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cart-details-desktop position-absolute px-2" id="not-empty-cart-desktop">
+          <div class="card">
+            <div class="card-body p-0">
+              <p class="fw-bold p-3 mb-0">Cart</p>
+
+              <div class="cart-info border-top p-3">
+                <div class="d-flex product-image-desc-desktop align-items-center">
+                  <img src="./images/image-product-1-thumbnail.jpg" alt="product the user is buying" class="rounded-2 product-cart-desktop" width="50px">
+                  <div class="product-desc-desktop">
+                    Fall Limited Edition Sneakers <span class="product-price-desktop"></span> x <span class="amount-of-product-desktop"></span> = <span class="total-desktop fw-bold">$375.00</span>
+                  </div>
+                  <img src="./images/icon-delete.svg" alt="delete icon" class="delete-cart-desktop" id="delete-cart-desktop">
+                </div>
+                <button type="button" class="btn checkout-desktop">Checkout</button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </nav>
+
+    </header>
+
+    <main>
+      <div class="d-sm-none">
+
+        <section role="complementary" id="carousel" class="carousel slide d-sm-none mt-5">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="./images/image-product-1.jpg" class="" alt="product image number 1" />
+            </div>
+            <div class="carousel-item">
+              <img src="./images/image-product-2.jpg" class="" alt="product image number 2" />
+            </div>
+            <div class="carousel-item">
+              <img src="./images/image-product-3.jpg" class="d-block w-100" alt="product image number 3" />
+            </div>
+            <div class="carousel-item">
+              <img src="./images/image-product-4.jpg" class="" alt="product image number 4" />
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev">
+            <div class="prev-arrow-bg ms-3">
+              <img src="./images/icon-previous.svg" alt="icon for previous image in the carousel" />
+            </div>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carousel" data-bs-slide="next">
+            <div class="next-arrow-bg me-3">
+              <img src="./images/icon-next.svg" alt="icon for next image in the carousel" />
+            </div>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </section>
+
+        <section role="contentinfo" class="p-3 mobile-info">
+          <h3>Sneaker Company</h3>
+          <h2>Fall Limited Edition Sneakers</h2>
+          <p>
+            These low-profile sneakers are your perfect casual wear companion.
+            Featuring a durable rubber outer sole, they'll withstand everything
+            the weather can offer.
+          </p>
+
+          <div class="prices d-flex align-items-center justify-content-between">
+            <div class="current-price d-flex align-items-center">
+              <h2 id="price-mobile">$125.00</h2>
+              <h3 id="discount-mobile">50%</h3>
+            </div>
+            <h4>$250.00</h4>
+          </div>
+
+          <div class="amount d-flex justify-content-between align-items-center">
+            <div class="negative-sign">
+              <button type="button" class="btn py-0" id="minus-button-mobile"><img src="./images/icon-minus.svg"
+                  alt="negative icon" /></button>
+            </div>
+            <h2 id="amount-mobile">0</h2>
+            <div class="positive-sign">
+              <button type="button" class="btn py-0" id="add-button-mobile"><img src="./images/icon-plus.svg"
+                  alt="positive icon" /></button>
+            </div>
+          </div>
+
+          <button type="button" class="btn d-flex align-items-center justify-content-center add-to-cart-mobile" id="add-to-cart-mobile">
+            <svg width="22" height="20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20.925 3.641H3.863L3.61.816A.896.896 0 0 0 2.717 0H.897a.896.896 0 1 0 0 1.792h1l1.031 11.483c.073.828.52 1.726 1.291 2.336C2.83 17.385 4.099 20 6.359 20c1.875 0 3.197-1.87 2.554-3.642h4.905c-.642 1.77.677 3.642 2.555 3.642a2.72 2.72 0 0 0 2.717-2.717 2.72 2.72 0 0 0-2.717-2.717H6.365c-.681 0-1.274-.41-1.53-1.009l14.321-.842a.896.896 0 0 0 .817-.677l1.821-7.283a.897.897 0 0 0-.87-1.114ZM6.358 18.208a.926.926 0 0 1 0-1.85.926.926 0 0 1 0 1.85Zm10.015 0a.926.926 0 0 1 0-1.85.926.926 0 0 1 0 1.85Zm2.021-7.243-13.8.81-.57-6.341h15.753l-1.383 5.53Z"
+                fill="#1d2025" fill-rule="nonzero" />
+            </svg>
+            <p>Add to cart</p>
+          </button>
+        </section>
+      </div>
+
+      <!-- DESKTOP MAIN SECTION -->
+
+      <div class="d-none d-sm-flex align-items-center desktop-main">
+        <section role="complementary" class="left-main">
+
+          <div class="product-display">
+            <div class="displayed-image">
+              <img src="./images/image-product-1.jpg" alt="product image number 1">
+            </div>
+
+            <div class="d-flex thumbnails justify-content-between mt-4">
+              <div class="thumbnail-container active">
+                <img src="./images/image-product-1-thumbnail.jpg" alt="product image number 1 thumbnail"
+                  class="thumbnail active" id="thumbnail-one">
+              </div>
+              <div class="thumbnail-container">
+                <img src="./images/image-product-2-thumbnail.jpg" alt="product image number 2 thumbnail"
+                  class="thumbnail" id="thumbnail-two">
+              </div>
+              <div class="thumbnail-container">
+                <img src="./images/image-product-3-thumbnail.jpg" alt="product image number 3 thumbnail"
+                  class="thumbnail" id="thumbnail-three">
+              </div>
+              <div class="thumbnail-container">
+                <img src="./images/image-product-4-thumbnail.jpg" alt="product image number 4 thumbnail"
+                  class="thumbnail" id="thumbnail-four">
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <section role="contentinfo" class="desktop-info right-main">
+          <h3>Sneaker Company</h3>
+          <h2>Fall Limited Edition Sneakers</h2>
+          <p>
+            These low-profile sneakers are your perfect casual wear companion.
+            Featuring a durable rubber outer sole, they'll withstand everything
+            the weather can offer.
+          </p>
+
+          <div class="prices d-flex d-sm-block align-items-center justify-content-between">
+            <div class="current-price d-flex align-items-center">
+              <h2 id="price-desktop">$125.00</h2>
+              <h3 id="discount-desktop">50%</h3>
+            </div>
+            <h4>$250.00</h4>
+          </div>
+
+          <div class="amount-add-to-cart d-sm-flex">
+
+            <div class="amount d-flex justify-content-between align-items-center">
+              <div class="negative-sign">
+                <button type="button" class="btn" id="minus-button-desktop"><img src="./images/icon-minus.svg"
+                    alt="negative icon" /></button>
+              </div>
+              <h2 id="amount-desktop">0</h2>
+              <div class="positive-sign">
+                <button type="button" class="btn" id="add-button-desktop"><img src="./images/icon-plus.svg"
+                    alt="positive icon" /></button>
+              </div>
+            </div>
+
+            <button type="button" class="btn d-flex align-items-center justify-content-center add-to-cart-desktop" id="add-to-cart-desktop">
+              <svg width="22" height="20" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M20.925 3.641H3.863L3.61.816A.896.896 0 0 0 2.717 0H.897a.896.896 0 1 0 0 1.792h1l1.031 11.483c.073.828.52 1.726 1.291 2.336C2.83 17.385 4.099 20 6.359 20c1.875 0 3.197-1.87 2.554-3.642h4.905c-.642 1.77.677 3.642 2.555 3.642a2.72 2.72 0 0 0 2.717-2.717 2.72 2.72 0 0 0-2.717-2.717H6.365c-.681 0-1.274-.41-1.53-1.009l14.321-.842a.896.896 0 0 0 .817-.677l1.821-7.283a.897.897 0 0 0-.87-1.114ZM6.358 18.208a.926.926 0 0 1 0-1.85.926.926 0 0 1 0 1.85Zm10.015 0a.926.926 0 0 1 0-1.85.926.926 0 0 1 0 1.85Zm2.021-7.243-13.8.81-.57-6.341h15.753l-1.383 5.53Z"
+                  fill="#1d2025" fill-rule="nonzero" />
+              </svg>
+              <p>Add to cart</p>
+            </button>
+
+          </div>
+
+        </section>
+      </div>
+
+      <!-- LIGHTBOX -->
+      <div class="overlay"></div>
+
+      <div class="flex-column lightbox position-absolute">
+
+        <div class="close-lightbox d-flex justify-content-end" data-bs-theme="dark">
+          <button type="button" class="btn-close" id="close-lightbox" aria-label="Close"></button>
+        </div>
+
+        <section role="complementary" id="carousel-lightbox" class="carousel slide d-flex mt-3">
+
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="./images/image-product-1.jpg" class="" alt="product image number 1" />
+            </div>
+            <div class="carousel-item">
+              <img src="./images/image-product-2.jpg" class="" alt="product image number 2" />
+            </div>
+            <div class="carousel-item">
+              <img src="./images/image-product-3.jpg" class="d-block w-100" alt="product image number 3" />
+            </div>
+            <div class="carousel-item">
+              <img src="./images/image-product-4.jpg" class="" alt="product image number 4" />
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#carousel-lightbox" data-bs-slide="prev">
+            <div class="prev-arrow-bg lightbox-prev">
+              <img src="./images/icon-previous.svg" alt="icon for previous image in the carousel" class="prev-lightbox"/>
+            </div>
+            <span class="visually-hidden">Previous</span>
+          </button>
+
+          <button class="carousel-control-next" type="button" data-bs-target="#carousel-lightbox" data-bs-slide="next">
+            <div class="next-arrow-bg lightbox-next">
+              <img src="./images/icon-next.svg" alt="icon for next image in the carousel" class="next-lightbox"/>
+            </div>
+            <span class="visually-hidden">Next</span>
+          </button>
+
+        </section>
+
+        <div class="d-flex thumbnails justify-content-between mt-4 px-4">
+          <div class="lightbox-thumbnail-container active">
+            <img src="./images/image-product-1-thumbnail.jpg" alt="product image number 1 thumbnail" class="thumbnail"
+              id="thumbnail-one">
+          </div>
+          <div class="lightbox-thumbnail-container">
+            <img src="./images/image-product-2-thumbnail.jpg" alt="product image number 2 thumbnail" class="thumbnail"
+              id="thumbnail-two">
+          </div>
+          <div class="lightbox-thumbnail-container">
+            <img src="./images/image-product-3-thumbnail.jpg" alt="product image number 3 thumbnail" class="thumbnail"
+              id="thumbnail-three">
+          </div>
+          <div class="lightbox-thumbnail-container">
+            <img src="./images/image-product-4-thumbnail.jpg" alt="product image number 4 thumbnail" class="thumbnail"
+              id="thumbnail-four">
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
